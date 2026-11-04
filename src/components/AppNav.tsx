@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { BookmarkSimple, ChartBar, MagnifyingGlass, Moon, Ranking, Sun, Target } from "@phosphor-icons/react";
+import { BookmarkSimple, ChartBar, MagnifyingGlass, Moon, Ranking, Shuffle, Sun, Target } from "@phosphor-icons/react";
 import { useShortlist } from "@/lib/shortlist";
 
 const NAV = [
   { href: "/", label: "Explore", icon: MagnifyingGlass },
   { href: "/top15", label: "Top 15", icon: Ranking },
+  { href: "/remixes", label: "Remixes", icon: Shuffle },
   { href: "/sponsors", label: "Sponsor intelligence", icon: Target },
   { href: "/shortlist", label: "Shortlist", icon: BookmarkSimple },
   { href: "/coverage", label: "Coverage", icon: ChartBar },

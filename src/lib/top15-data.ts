@@ -67,7 +67,7 @@ const median = (xs: number[]) => {
 
 const isContinuity = (t: CurrentTrack) => t.continuity;
 
-function loadTexts() {
+export function loadTexts() {
   const d = db();
   const rows = d
     ? (d.prepare("SELECT p.uuid, p.is_finalist, p.how_its_made, p.demo_url, p.source_code_url, e.year, lower(coalesce(p.name,'')||' '||coalesce(p.tagline,'')||' '||coalesce(p.description,'')||' '||coalesce(p.how_its_made,'')) AS txt FROM projects p JOIN events e ON e.slug=p.event_slug WHERE p.included=1").all() as Row[])
@@ -83,7 +83,7 @@ function loadTexts() {
   }));
 }
 
-function themeStats(label: string, rx: string, texts: ReturnType<typeof loadTexts>): ThemeStats {
+export function themeStats(label: string, rx: string, texts: ReturnType<typeof loadTexts>): ThemeStats {
   const re = new RegExp(rx, "i");
   let y2026 = 0, y2025 = 0, finalists = 0;
   for (const t of texts) {
