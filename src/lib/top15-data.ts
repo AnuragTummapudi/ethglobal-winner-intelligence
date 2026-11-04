@@ -1,6 +1,7 @@
 import "server-only";
 import { db, getCurrentTracks, getProjects, type CurrentTrack } from "./db";
 import { IDEAS, type Idea } from "./top15";
+import { PROBLEMS, type Problem, type UseCase } from "./top15-usecases";
 import { SPONSORS, type SponsorId } from "./sponsors";
 import type { ProjectSummary } from "./types";
 
@@ -33,6 +34,8 @@ export interface ResolvedIdea extends Omit<Idea, "stack" | "precedents" | "theme
   precedents: { p: ProjectSummary; note: string }[];
   theme: ThemeStats;
   crowding: "Open" | "Light" | "Busy" | "Crowded";
+  problem: Problem | null;
+  useCases: UseCase[];
 }
 
 export interface Insights {
@@ -204,6 +207,8 @@ export function getTop15(): ResolvedIdea[] {
       precedents: idea.precedents.map((x) => ({ p: projects.get(x.uuid)!, note: x.note })).filter((x) => x.p),
       theme,
       crowding,
+      problem: PROBLEMS[idea.slug]?.problem ?? null,
+      useCases: PROBLEMS[idea.slug]?.useCases ?? [],
     };
   });
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CaretDown, Lightbulb, MapPin, Trophy, Warning } from "@phosphor-icons/react";
+import { CaretDown, Lightbulb, MapPin, Trophy, UserFocus, Warning } from "@phosphor-icons/react";
 import type { Insights, ResolvedIdea } from "@/lib/top15-data";
 import { SPONSOR_BY_ID } from "@/lib/sponsors";
 import { AwardChip, FinalistBadge, Swatch } from "./Badges";
@@ -274,6 +274,20 @@ function IdeaCard({ i, onOpen }: { i: ResolvedIdea; onOpen: (id: string) => void
 
       <div className="grid gap-6 px-5 py-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="min-w-0">
+          {i.problem && (
+            <section className="mb-5 rounded-lg border border-line bg-surface-2/60 px-4 py-3">
+              <h3 className="text-[13px] font-semibold">The problem</h3>
+              <dl className="mt-2 grid gap-x-3 gap-y-1.5 text-[13px] sm:grid-cols-[92px_minmax(0,1fr)]">
+                <dt className="text-muted">Who has it</dt>
+                <dd className="text-ink-2">{i.problem.who}</dd>
+                <dt className="text-muted">What hurts</dt>
+                <dd className="text-ink-2">{i.problem.pain}</dd>
+                <dt className="text-muted">Today</dt>
+                <dd className="text-ink-2">{i.problem.today}</dd>
+              </dl>
+            </section>
+          )}
+          <h3 className="mb-1.5 text-[13px] font-semibold">The build</h3>
           <p className="max-w-[72ch] font-serif text-[16px] leading-[1.6] text-ink">{i.pitch}</p>
           {i.local && <p className="mt-2 text-[12.5px] text-muted">{i.local}</p>}
 
@@ -342,6 +356,26 @@ function IdeaCard({ i, onOpen }: { i: ResolvedIdea; onOpen: (id: string) => void
           </div>
         </aside>
       </div>
+
+      {i.useCases.length > 0 && (
+        <section className="border-t border-line px-5 py-5">
+          <h3 className="flex items-center gap-1.5 text-[13px] font-semibold">
+            <UserFocus size={15} className="text-accent" /> Use cases
+          </h3>
+          <ul className="mt-2.5 grid gap-3 md:grid-cols-3">
+            {i.useCases.map((u, k) => (
+              <li key={k} className="flex min-w-0 flex-col rounded-lg border border-line bg-bg px-3.5 py-3">
+                <span className="text-[12.5px] font-semibold text-ink">{u.who}</span>
+                <p className="mt-1 text-[13px] text-ink-2">{u.scenario}</p>
+                <p className="mt-2 border-t border-line pt-2 text-[12.5px] text-muted">
+                  <span className="font-medium text-ok">Result: </span>
+                  {u.outcome}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <details className="group border-t border-line">
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-[13px] font-medium text-ink hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
