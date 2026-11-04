@@ -155,9 +155,9 @@ class Ingest:
             for p in b["prizes"]:
                 kept += 1
                 self.con.execute(
-                    "INSERT OR REPLACE INTO event_prizes(uuid,event_slug,sponsor_id,org_uuid,sponsor_name,name,emoji,type,amount,token,description,qualifications,items,links,sponsor_about,sponsor_total,source_url,fetched_at) "
-                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (p["uuid"], slug, sid, b["org_uuid"], b["sponsor_name"], p["name"], p["emoji"], p["type"], p["amount"], p["token"], p["description"],
+                    "INSERT OR REPLACE INTO event_prizes(uuid,event_slug,sponsor_id,org_uuid,sponsor_name,name,emoji,type,category,amount,token,description,qualifications,items,links,sponsor_about,sponsor_total,source_url,fetched_at) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (p["uuid"], slug, sid, b["org_uuid"], b["sponsor_name"], p["name"], p["emoji"], p["type"], p.get("category"), p["amount"], p["token"], p["description"],
                      p["qualifications"], j(p["items"]), j(p["links"]), b["about"], b["prize_amount"], r.url, now()),
                 )
         self.con.execute("UPDATE events SET prizes_fetched=1 WHERE slug=?", (slug,))

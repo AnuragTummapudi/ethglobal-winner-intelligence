@@ -114,7 +114,7 @@ CREATE TABLE IF NOT EXISTS event_prizes (
   sponsor_id TEXT REFERENCES sponsors(id),
   org_uuid TEXT,
   sponsor_name TEXT,
-  name TEXT, emoji TEXT, type TEXT, amount REAL, token TEXT,
+  name TEXT, emoji TEXT, type TEXT, category TEXT, amount REAL, token TEXT,
   description TEXT, qualifications TEXT,
   items TEXT, links TEXT,
   sponsor_about TEXT, sponsor_total REAL,
@@ -165,6 +165,10 @@ def connect(path: Path) -> sqlite3.Connection:
     con.execute("PRAGMA busy_timeout=60000")
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    # migrations for databases created by earlier versions
+    cols = {r[1] for r in con.execute("PRAGMA table_info(event_prizes)")}
+    if "category" not in cols:
+        con.execute("ALTER TABLE event_prizes ADD COLUMN category TEXT")
     return con
 
 

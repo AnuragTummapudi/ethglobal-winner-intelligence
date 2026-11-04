@@ -224,7 +224,7 @@ function Sub({ title, hint, children }: { title: string; hint?: string; children
 
 function Track({ t, onOpen, sponsorName }: { t: SponsorIntel["tracks"][number]; onOpen: (id: string) => void; sponsorName: string }) {
   const [expanded, setExpanded] = useState(false);
-  const continuity = /continuity|\[cont\]|existing project/i.test(t.name + " " + (t.description ?? ""));
+  const continuity = t.continuity;
   return (
     <article className="rounded-lg border border-line bg-surface">
       <button onClick={() => setExpanded((x) => !x)} aria-expanded={expanded} className="flex w-full items-start gap-3 px-4 py-3 text-left">

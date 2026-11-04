@@ -245,6 +245,7 @@ export interface CurrentTrack {
   name: string;
   emoji: string | null;
   type: string | null;
+  continuity: boolean; // official category "continuity-track", or "Continuity" in the track name
   amount: number | null;
   description: string | null;
   qualifications: string | null;
@@ -266,6 +267,7 @@ export function getCurrentTracks(): CurrentTrack[] {
       name: String(r.name),
       emoji: s(r.emoji),
       type: s(r.type),
+      continuity: r.category === "continuity-track" || /continuity/i.test(String(r.name)),
       amount: r.amount == null ? null : Number(r.amount),
       description: s(r.description),
       qualifications: s(r.qualifications),
